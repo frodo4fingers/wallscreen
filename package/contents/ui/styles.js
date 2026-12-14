@@ -6,5 +6,6 @@ var STYLES = [
     { id: "lofi", name: "Lofi Window" },
     { id: "ocean", name: "Sunlit Ocean (painting)" },
     { id: "forest", name: "Misty Forest (painting)" },
+    { id: "lantern", name: "Lantern Tide (painting)" },
     { id: "pixel", name: "Pixel Loft" }
 ]
