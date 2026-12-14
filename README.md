@@ -1,8 +1,8 @@
 # Wallscreen
 
-An animated wallpaper for KDE Plasma 6 that follows the time of day and the live weather where
-you are. The sun and moon cross the sky, and the clouds, rain, snow, fog and thunderstorms on
-screen match the weather outside. There are seven styles.
+Wallscreen is an animated wallpaper for KDE Plasma 6. Choose from [seven styles](#styles):
+follow the weather outside, watch the light change through the day, or stay in a favourite
+moment, from a sunny afternoon at sea to a rainy evening by the window.
 
 The motion is slow and quiet on purpose, so it stays easy on the eyes all day. Animation stops
 on battery and while a maximized or fullscreen window covers the screen.
@@ -10,6 +10,19 @@ on battery and while a maximized or fullscreen window covers the screen.
 ![Pixel Loft at dusk](docs/screenshots/pixel-dusk.png)
 
 ## Styles
+
+| Style | Time of day | Weather |
+| --- | --- | --- |
+| [Woodblock (ukiyo-e)](#woodblock-ukiyo-e) | Local time and seasons | Live |
+| [Lofi Window](#lofi-window) | Local time | Live |
+| [Sunlit Ocean](#sunlit-ocean-painting) | Day | Sunny |
+| [Misty Forest](#misty-forest-painting) | Local time | Foggy |
+| [Lantern Tide](#lantern-tide-painting) | Dusk | Clear |
+| [Side B](#side-b-painting) | Dusk | Rainy |
+| [Pixel Loft](#pixel-loft) | Local time | Live |
+
+The weather and time previews in [Settings](#settings) only affect styles that follow them.
+See the [changelog](#changelog) for recent additions.
 
 ### Pixel Loft
 
@@ -61,24 +74,16 @@ the scene turns warm at sunset and dark blue at night. The painting was made wit
 
 ### Lantern Tide (painting)
 
-A blue-hour painting of a Japanese fishing village on a bay, where glowing paper lanterns
-drift up into the sky and the reflections of the house lights shimmer on the water. It always
-shows the same dusk, whatever the time or the weather. The painting is AI-generated;
-`python3 tools/lantern_tide.py` draws the lantern sprite and extracts the reflections from it
-(it needs Pillow and NumPy) and writes into `package/contents/ui/styles/lantern/`.
+Glowing paper lanterns rise over a Japanese fishing village at dusk. The houses and boats
+stay still while the reflections of the window lights shimmer on the bay.
 
 ![Lantern Tide at dusk](docs/screenshots/lantern-dusk.jpg)
 
 ### Side B (painting)
 
-A cosy lo-fi nook on a rainy dusk: a ginger cat asleep on a cushion, a mug and a lamp on the
-sill, and a record on the turntable, all in front of a rain-streaked window. It always shows the
-same dusk, whatever the time or the weather. The painting is AI-generated and stays still; four
-small details move on top of it. Rain beads trickle down the open glass and leave short trails,
-steam curls up from the mug, the record turns with its inked label and a few glints on the
-grooves, and the cat's back rises and falls with a slow breath. `python3 tools/side_b.py` draws
-those overlays and paints the original steam out (it needs Pillow and NumPy) and writes into
-`package/contents/ui/styles/sideb/`, leaving the painting `room.jpg` untouched.
+A rainy evening in a cosy listening nook. Drops slide down the window, steam curls up from
+a mug and a record turns under the lamp. On the window seat, a sleeping ginger cat's back
+rises and falls with each breath.
 
 ![Side B at dusk](docs/screenshots/sideb-dusk.jpg)
 
@@ -118,6 +123,15 @@ and the styles differ from each other by about 50 MiB. Every style draws on its 
 (25 frames a second for Woodblock and Lofi Window, 12.5 for the other five)
 instead of at the display's refresh rate, and stops drawing while paused.
 
+Lantern Tide and Side B were measured separately on a **virtual 3440x1440 display at 60 Hz**
+in an isolated Plasma session. These results are not directly comparable with the 100 Hz
+desktop measurements above.
+
+| Style | plasmashell CPU | KWin CPU | GPU busy | plasmashell RAM |
+| --- | ---: | ---: | ---: | ---: |
+| Lantern Tide | 2.6% | 1.1% | 10% | 379 MiB |
+| Side B | 3.5% | 1.1% | 9% | 381 MiB |
+
 ## Installation
 
 ```sh
@@ -148,7 +162,7 @@ kpackagetool6 -t Plasma/Wallpaper -r de.wallscreen.weather
 
 | Setting | What it does |
 | --- | --- |
-| Style | Pixel Loft, Woodblock, Lofi Window, Sunlit Ocean, Misty Forest, Lantern Tide or Side B |
+| Style | Choose one of the [seven styles](#styles). |
 | City | Where the weather comes from. The resolved place is shown below the field. |
 | Pause animation on battery | On by default |
 | Pause when a maximized or fullscreen window covers the screen | On by default |
@@ -195,6 +209,15 @@ tools/
 The main one is that every style moves on a slow clock, and it lists the checks to run before
 committing.
 
+Lantern Tide and Side B use AI-generated 3440x1440 paintings. To rebuild their animated
+layers from `harbour.jpg` and `room.jpg`, run the following with Pillow and NumPy installed.
+The scripts write the overlays and `art.js` beside each painting without changing it.
+
+```sh
+python3 tools/lantern_tide.py
+python3 tools/side_b.py
+```
+
 Run the tests from the repository root:
 
 ```sh
@@ -233,6 +256,16 @@ sets to an object with these properties:
 `world` is null while the scene loads, so read it with defaults (`world?.rain ?? 0`). A
 wallpaper runs all day and every frame costs power, so keep animation on a slow timer instead
 of the display's frame rate, and repaint canvases only when what they show has changed.
+
+## Changelog
+
+| Date | Changes |
+| --- | --- |
+| 2026-12-14 | Added [Lantern Tide](#lantern-tide-painting) and [Side B](#side-b-painting), two animated dusk scenes for ultrawide displays. |
+| 2026-11-20 | Added [Misty Forest](#misty-forest-painting) with drifting fog and light that follows the time of day. |
+| 2026-11-19 | Added [Pixel Loft](#pixel-loft) and switched Woodblock to a 25 Hz animation clock. |
+| 2026-11-18 | Added [Sunlit Ocean](#sunlit-ocean-painting) and switched Lofi Window to a 25 Hz animation clock. |
+| 2026-11-17 | Introduced [Woodblock](#woodblock-ukiyo-e), [Lofi Window](#lofi-window) and the style selector. |
 
 ## License
 
