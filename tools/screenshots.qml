@@ -38,12 +38,18 @@ Item {
         ["rain", 14, 3],
         ["night", 22, 4]
     ]
-    readonly property var styles: ["woodblock", "lofi", "ocean", "forest", "pixel"]
+    readonly property var styles: ["woodblock", "lofi", "ocean", "forest", "lantern", "sideb", "pixel"]
 
     function statesFor(style) {
         // the ocean painting ignores time and weather, so one picture is enough
         if (style === "ocean")
             return states.slice(0, 1);
+        // the lantern painting is a fixed blue hour, so a single picture is enough
+        if (style === "lantern")
+            return states.filter(st => st[0] === "dusk");
+        // Side B is always rainy dusk, so a single picture is enough
+        if (style === "sideb")
+            return states.filter(st => st[0] === "dusk");
         // the forest painting ignores weather and only follows the time of day, so it gets no rain
         if (style === "forest")
             return states.filter(st => st[0] !== "rain");

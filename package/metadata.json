@@ -6,7 +6,7 @@
                 "Name": "frodo4fingers"
             }
         ],
-        "Description": "Animated wallpaper in four styles that follows the live weather and time of day",
+        "Description": "Animated wallpaper in several styles, most of which follow the live weather and time of day",
         "EnabledByDefault": true,
         "Icon": "weather-few-clouds",
         "Id": "de.wallscreen.weather",
