@@ -2,7 +2,7 @@
 
 An animated wallpaper for KDE Plasma 6 that follows the time of day and the live weather where
 you are. The sun and moon cross the sky, and the clouds, rain, snow, fog and thunderstorms on
-screen match the weather outside. There are six styles.
+screen match the weather outside. There are seven styles.
 
 The motion is slow and quiet on purpose, so it stays easy on the eyes all day. Animation stops
 on battery and while a maximized or fullscreen window covers the screen.
@@ -69,6 +69,19 @@ shows the same dusk, whatever the time or the weather. The painting is AI-genera
 
 ![Lantern Tide at dusk](docs/screenshots/lantern-dusk.jpg)
 
+### Side B (painting)
+
+A cosy lo-fi nook on a rainy dusk: a ginger cat asleep on a cushion, a mug and a lamp on the
+sill, and a record on the turntable, all in front of a rain-streaked window. It always shows the
+same dusk, whatever the time or the weather. The painting is AI-generated and stays still; four
+small details move on top of it. Rain beads trickle down the open glass and leave short trails,
+steam curls up from the mug, the record turns with its inked label and a few glints on the
+grooves, and the cat's back rises and falls with a slow breath. `python3 tools/side_b.py` draws
+those overlays and paints the original steam out (it needs Pillow and NumPy) and writes into
+`package/contents/ui/styles/sideb/`, leaving the painting `room.jpg` untouched.
+
+![Side B at dusk](docs/screenshots/sideb-dusk.jpg)
+
 ## Requirements
 
 - KDE Plasma 6 (developed on Plasma 6.6 with Qt 6.10, on Wayland)
@@ -102,7 +115,7 @@ after the style had settled for 35 seconds.
 CPU is the share of one core. GPU busy covers the whole GPU, including everything else on
 screen, so it varies by several points between runs; the paused row shows that range. RAM is the whole plasmashell process with its panels and widgets,
 and the styles differ from each other by about 50 MiB. Every style draws on its own slow clock
-(25 frames a second for Woodblock and Lofi Window, 12.5 for the other four)
+(25 frames a second for Woodblock and Lofi Window, 12.5 for the other five)
 instead of at the display's refresh rate, and stops drawing while paused.
 
 ## Installation
@@ -135,7 +148,7 @@ kpackagetool6 -t Plasma/Wallpaper -r de.wallscreen.weather
 
 | Setting | What it does |
 | --- | --- |
-| Style | Pixel Loft, Woodblock, Lofi Window, Sunlit Ocean, Misty Forest or Lantern Tide |
+| Style | Pixel Loft, Woodblock, Lofi Window, Sunlit Ocean, Misty Forest, Lantern Tide or Side B |
 | City | Where the weather comes from. The resolved place is shown below the field. |
 | Pause animation on battery | On by default |
 | Pause when a maximized or fullscreen window covers the screen | On by default |
@@ -172,6 +185,7 @@ tools/
   pixel_loft.py              generates the Pixel Loft room and cat sprites (Pillow, NumPy)
   misty_forest.py            cuts the Misty Forest front trees and makes the mist (Pillow, NumPy)
   lantern_tide.py            makes the Lantern Tide lantern sprite and water glints (Pillow, NumPy)
+  side_b.py                  makes the Side B rain, steam, record and cat overlays (Pillow, NumPy)
   pixel_preview.js           renders the Pixel Loft window view with Node, for quick checks
   screenshots.qml            renders the README screenshots offscreen
   bench.sh                   measures CPU, GPU and memory per style on the live desktop

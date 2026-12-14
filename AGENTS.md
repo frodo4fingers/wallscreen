@@ -13,7 +13,7 @@ every vsync, which is 100 to 144 times a second on many screens. Each style ther
 its motion from one slow clock.
 
 - Each style has one `Timer` clock in its `Scene.qml`: 40 ms (25 Hz) for Woodblock and Lofi
-  Window, 80 ms (12.5 Hz) for Sunlit Ocean, Misty Forest, Lantern Tide and Pixel Loft. Copy that pattern for a new style.
+  Window, 80 ms (12.5 Hz) for Sunlit Ocean, Misty Forest, Lantern Tide, Side B and Pixel Loft. Copy that pattern for a new style.
   The timer runs only while `world.running` is true, so a paused wallpaper draws nothing.
 - Motion is a pure function of the clock. Woodblock and Lofi use `ticks` from 0 to 29999 and
   `clock = ticks / 30000`, one cycle every 20 minutes. Anything periodic repeats a whole number
@@ -80,6 +80,11 @@ in the same way. Run `python3 tools/misty_forest.py` to rebuild them from `style
 
 The Lantern Tide lantern sprite and water-glint tiles come from `tools/lantern_tide.py`. Run
 `python3 tools/lantern_tide.py` to rebuild them, and `art.js`, from `styles/lantern/harbour.jpg`.
+
+The Side B overlays (rain beads and trickle table, steam patch and wisps, record-label ink frames,
+groove glint, cat-back cut-out) come from `tools/side_b.py`. Run `python3 tools/side_b.py` to
+rebuild them, and `art.js`, from `styles/sideb/room.jpg`; it never rewrites the painting. The
+overlay positions are constants at the top of the script, in the painting's 3440x1440 pixels.
 
 ## Commits
 

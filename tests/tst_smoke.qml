@@ -13,6 +13,7 @@ import "../package/contents/ui/styles/lofi/palette.js" as LofiPal
 import "../package/contents/ui/styles/ocean" as Ocean
 import "../package/contents/ui/styles/forest" as Forest
 import "../package/contents/ui/styles/lantern" as Lantern
+import "../package/contents/ui/styles/sideb" as SideB
 import "../package/contents/ui/styles/pixel" as Pixel
 
 Item {
@@ -32,6 +33,7 @@ Item {
     Component { id: oceanComp; Ocean.Scene {} }
     Component { id: forestComp; Forest.Scene {} }
     Component { id: lanternComp; Lantern.Scene {} }
+    Component { id: sidebComp; SideB.Scene {} }
     Component { id: pixelComp; Pixel.Scene {} }
 
     QtObject {
@@ -362,6 +364,50 @@ Item {
             var frozen = obj.ticks
             wait(300)
             compare(obj.ticks, frozen)
+        }
+
+        function test_sideb_scene() {
+            var obj = createTemporaryObject(sidebComp, scene, {
+                width: 1920, height: 1080,
+                world: stubWorld
+            })
+            verify(obj !== null, "Side B scene failed to create")
+            resizeAll(obj)
+            compare(obj.k, 1)   // 3440x1440 is the painting's own size
+            obj.width = 1080
+            obj.height = 1920
+            verify(obj.k > 1.3, "art scale in portrait")
+        }
+
+        function test_sideb_scene_null_world() {
+            var obj = createTemporaryObject(sidebComp, scene, { width: 3440, height: 1440 })
+            verify(obj !== null, "Side B scene (null world) failed to create")
+            compare(obj.running, false)
+            wait(250)
+            compare(obj.ticks, 0)
+        }
+
+        // The clock stands still while paused and wraps after 30000 steps while running; the
+        // record turns once per 100 steps and the cat's breath returns to rest on each wrap.
+        function test_sideb_clock() {
+            var obj = createTemporaryObject(sidebComp, scene, {
+                width: 3440, height: 1440,
+                world: { running: true }
+            })
+            tryVerify(function () { return obj.ticks > 0 })
+            obj.ticks = 29998
+            tryVerify(function () { return obj.ticks < 100 })
+            obj.world = { running: false }
+            wait(100)
+            var frozen = obj.ticks
+            wait(300)
+            compare(obj.ticks, frozen)
+            obj.ticks = 0
+            compare(obj.spin, 0)
+            compare(obj.breath, 0)
+            obj.ticks = 50
+            compare(obj.spin, 180)
+            fuzzyCompare(obj.breath, 0.5 - 0.5 * Math.cos(2 * Math.PI * 0.4), 1e-9)
         }
 
         function test_pixel_scene() {
